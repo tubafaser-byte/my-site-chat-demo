@@ -118,6 +118,65 @@
       100% { transform: scaleX(-1) translate(0, 0) rotate(0deg) scale(1); }
     }
 
+    /* ====== شارة شفق المحيط الهادئ الصغيرة بجانب الاسم (من index_5.html) ====== */
+    .ocean-status-pill {
+      position: relative;
+      padding: 1.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5, #3b82f6, #00f5a0);
+      background-size: 300% 100%;
+      animation: mobdeOceanFlow 4s linear infinite;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 12px rgba(0, 217, 245, 0.25);
+    }
+    .ocean-status-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+      background: #090c14;
+      color: #eef6ff;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    html[data-theme="light"] .ocean-status-inner,
+    body.light .ocean-status-inner {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+    }
+    .ocean-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00f5a0;
+      box-shadow: 0 0 7px #00f5a0;
+      flex-shrink: 0;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ocean-status-pill.is-offline {
+      background: linear-gradient(90deg, #ff4b6e, #ff7e5f);
+      animation: none;
+      box-shadow: 0 0 10px rgba(255, 75, 110, 0.28);
+    }
+    .ocean-status-pill.is-offline .ocean-status-dot {
+      background: #ff4b6e;
+      box-shadow: 0 0 7px #ff4b6e;
+    }
+    @keyframes mobdeOceanFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+
     .mini-btn, .menu-btn {
       background: var(--clear-bg);
       color: var(--text);
@@ -288,6 +347,10 @@
     html[dir="rtl"] .unified-item { text-align: right; }
     html[dir="ltr"] .unified-item { text-align: left; }
     .unified-item:hover, .unified-item.active { background: var(--card-hover); border-color: var(--accent); }
+    .unified-item.snow-off {
+      color: var(--muted);
+      border-style: dashed;
+    }
     .unified-section {
       border-top: 1px solid var(--border);
       padding-top: 6px;
@@ -625,6 +688,11 @@
       pointer-events: none;
       z-index: 1;
       opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    body.snow-disabled #mobdeSnowCanvas {
+      opacity: 0;
+      display: none;
     }
 
     .inline-imgs { display: none; flex-wrap: wrap; gap: 10px; padding: 2px 4px 0; }
@@ -740,6 +808,12 @@
         </svg>
       </span>
       <div id="brandBtn" class="brand" title="المبدع">المبدع</div>
+      <span id="oceanStatusPill" class="ocean-status-pill" aria-live="polite">
+        <span class="ocean-status-inner">
+          <span class="ocean-status-dot"></span>
+          <span id="oceanStatusText">متصل</span>
+        </span>
+      </span>
     </div>
 
     <div class="top-more-wrap">
@@ -764,6 +838,14 @@
             </button>
           </div>
         </div>
+
+        <button id="toggleSnowBtn" class="unified-item" type="button" role="menuitemcheckbox" aria-checked="true">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            <span id="snowToggleLabel">ايقاف الثلج</span>
+          </span>
+          <span id="snowStatusBadge" class="sync-badge">ON</span>
+        </button>
 
         <div class="lang-dropdown-wrap">
           <button id="langDropdownBtn" class="lang-dropdown-btn" type="button" aria-expanded="false">
@@ -879,6 +961,10 @@
         newChat: "جديد",
         themeLight: "فاتح",
         themeDark: "داكن",
+        snowStop: "ايقاف الثلج",
+        snowStart: "تفعيل الثلج",
+        snowDisabledToast: "تم إيقاف الثلج",
+        snowEnabledToast: "تم تفعيل الثلج",
         langDb: "اللغة / EN_DB",
         history: "السجلات",
         subSync: "الاشتراك والمزامنة",
@@ -932,7 +1018,9 @@
         speakNotSupported: "المتصفح لا يدعم قراءة النص صوتياً",
         speakEmpty: "لا يوجد نص لقراءته",
         speakStarted: "جاري قراءة الرد...",
-        speakStopped: "تم إيقاف القراءة"
+        speakStopped: "تم إيقاف القراءة",
+        statusOnline: "متصل",
+        statusOffline: "غير متصل"
       },
       en: {
         title: "Mobde | AI Assistant",
@@ -940,6 +1028,10 @@
         newChat: "New Chat",
         themeLight: "Light",
         themeDark: "Dark",
+        snowStop: "Stop Snow",
+        snowStart: "Enable Snow",
+        snowDisabledToast: "Snow disabled",
+        snowEnabledToast: "Snow enabled",
         langDb: "Language / EN_DB",
         history: "History",
         subSync: "Plan & Sync",
@@ -993,7 +1085,9 @@
         speakNotSupported: "Text-to-speech is not supported in this browser",
         speakEmpty: "No text to read",
         speakStarted: "Reading reply...",
-        speakStopped: "Reading stopped"
+        speakStopped: "Reading stopped",
+        statusOnline: "Online",
+        statusOffline: "Offline"
       }
     };
 
@@ -1004,6 +1098,9 @@
     const unifiedMenuBtn = document.getElementById("unifiedMenuBtn");
     const unifiedMenu = document.getElementById("unifiedMenu");
     const newChatBtn = document.getElementById("newChatBtn");
+    const toggleSnowBtn = document.getElementById("toggleSnowBtn");
+    const snowToggleLabel = document.getElementById("snowToggleLabel");
+    const snowStatusBadge = document.getElementById("snowStatusBadge");
     const toggleHistorySecBtn = document.getElementById("toggleHistorySecBtn");
     const toggleSubSecBtn = document.getElementById("toggleSubSecBtn");
     const historyCountBadge = document.getElementById("historyCountBadge");
@@ -1016,6 +1113,8 @@
     const pendingCountText = document.getElementById("pendingCountText");
     const brandBtn = document.getElementById("brandBtn");
     const brandPlane = document.getElementById("brandPlane");
+    const oceanStatusPill = document.getElementById("oceanStatusPill");
+    const oceanStatusText = document.getElementById("oceanStatusText");
     const heroSection = document.getElementById("heroSection");
     const threadWrap = document.getElementById("threadWrap");
     const composerForm = document.getElementById("composerForm");
@@ -1046,12 +1145,37 @@
     let isSyncing = false;
     let attachedImages = [];
     let selectedLangMode = localStorage.getItem("mobde_lang") || "ar";
+    let snowEnabled = localStorage.getItem("mobde_snow") !== "off";
     let activeAbortController = null;
     let isGenerating = false;
     let editingTurnId = null;
 
     const t = () => I18N[selectedLangMode] || I18N.ar;
     const systemThemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+
+    const syncConnectionStatusPill = () => {
+      const online = navigator.onLine !== false;
+      if (oceanStatusPill) oceanStatusPill.classList.toggle("is-offline", !online);
+      if (oceanStatusText) oceanStatusText.textContent = online ? t().statusOnline : t().statusOffline;
+    };
+
+    const syncSnowUI = () => {
+      document.body.classList.toggle("snow-disabled", !snowEnabled);
+      if (toggleSnowBtn) {
+        toggleSnowBtn.classList.toggle("snow-off", !snowEnabled);
+        toggleSnowBtn.setAttribute("aria-checked", String(snowEnabled));
+      }
+      if (snowToggleLabel) {
+        snowToggleLabel.textContent = snowEnabled ? t().snowStop : t().snowStart;
+      }
+      if (snowStatusBadge) {
+        snowStatusBadge.textContent = snowEnabled ? "ON" : "OFF";
+      }
+      if (typeof window.__mobdeSetSnowEnabled === "function") {
+        window.__mobdeSetSnowEnabled(snowEnabled);
+      }
+    };
 
     const setComposerStopMode = (active) => {
       isGenerating = active;
@@ -1122,6 +1246,8 @@
         if (t()[key]) el.textContent = t()[key];
       });
       syncThemeButtonText();
+      syncSnowUI();
+      syncConnectionStatusPill();
       promptInput.placeholder = editingTurnId ? t().editingHint : t().inputPlaceholder;
       keyInput.placeholder = t().apiPlaceholder;
 
@@ -1137,6 +1263,14 @@
       updateHistoryBadge();
       if (historyView.style.display !== "none") renderHistory();
     };
+
+    toggleSnowBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      snowEnabled = !snowEnabled;
+      localStorage.setItem("mobde_snow", snowEnabled ? "on" : "off");
+      syncSnowUI();
+      showToast(snowEnabled ? t().snowEnabledToast : t().snowDisabledToast);
+    });
 
     langDropdownBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1938,8 +2072,8 @@
       }
     };
 
-    window.addEventListener("offline", () => { document.querySelectorAll(".retry-btn").forEach((b) => b.classList.add("offline-retry")); showToast(t().offline); });
-    window.addEventListener("online", () => { document.querySelectorAll(".retry-btn").forEach((b) => b.classList.remove("offline-retry")); flushPendingRatings().then(() => { updateHistoryBadge(); if (historyView.style.display !== "none") renderHistory(); }); showToast(t().online); });
+    window.addEventListener("offline", () => { syncConnectionStatusPill(); document.querySelectorAll(".retry-btn").forEach((b) => b.classList.add("offline-retry")); showToast(t().offline); });
+    window.addEventListener("online", () => { syncConnectionStatusPill(); document.querySelectorAll(".retry-btn").forEach((b) => b.classList.remove("offline-retry")); flushPendingRatings().then(() => { updateHistoryBadge(); if (historyView.style.display !== "none") renderHistory(); }); showToast(t().online); });
 
     composerForm.addEventListener("submit", (e) => { e.preventDefault(); const q = promptInput.value.trim(); if (!q && !attachedImages.length) return; submitQuestion(q); });
 
@@ -1981,6 +2115,8 @@
 
     applyTheme(getThemePref(), false);
     applyLangMode(selectedLangMode);
+    syncSnowUI();
+    syncConnectionStatusPill();
     updatePendingCountUI();
 
     const toggleScrollDownBtnVisibility = () => {
@@ -2041,6 +2177,9 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       let flakes = [];
+      let rafId = null;
+      let enabled = snowEnabled;
+
       function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
       function initFlakes() {
         const count = Math.min(180, Math.floor((canvas.width * canvas.height) / 8500));
@@ -2050,6 +2189,11 @@
         });
       }
       function draw() {
+        rafId = null;
+        if (!enabled) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const isLight = document.documentElement.getAttribute("data-theme") === "light" || document.body.classList.contains("light");
         const speedFactor = isLight ? 0.45 : 1.0;
@@ -2064,10 +2208,24 @@
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${rgb}, ${f.a})`; ctx.fill();
         }
-        requestAnimationFrame(draw);
+        rafId = requestAnimationFrame(draw);
       }
+
+      window.__mobdeSetSnowEnabled = (nextEnabled) => {
+        enabled = Boolean(nextEnabled);
+        if (enabled) {
+          resize();
+          if (!flakes.length) initFlakes();
+          if (!rafId) rafId = requestAnimationFrame(draw);
+        } else {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      };
+
       window.addEventListener("resize", () => { resize(); initFlakes(); });
-      resize(); initFlakes(); draw();
+      resize(); initFlakes();
+      if (enabled) rafId = requestAnimationFrame(draw);
     })();
   </script>
 </body>
